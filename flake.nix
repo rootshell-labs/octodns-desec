@@ -41,7 +41,16 @@
         octodns-desec = with pkgs.python3Packages;
           buildPythonPackage rec {
             pname = "octodns-desec";
-            version = "1.0.0";
+            # extract version from source code
+            version = lib.pipe ./octodns_desec/__init__.py [
+              builtins.readFile
+              (lib.strings.splitString "\n")
+              (builtins.filter (lib.strings.hasPrefix "__version__ = __VERSION__ = "))
+              builtins.head
+              (lib.strings.splitString "'")
+              (builtins.filter (line: line != "" && (! (lib.strings.hasPrefix "__version__" line))))
+              builtins.head
+            ];
             pyproject = true;
 
             disabled = pythonOlder "3.10";
