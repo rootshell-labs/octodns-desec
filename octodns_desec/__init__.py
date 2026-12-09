@@ -12,7 +12,7 @@ from octodns.record import Record
 from octodns.record.https import HttpsValue
 from octodns.record.svcb import SvcbValue
 
-__version__ = __VERSION__ = '1.3.0'
+__version__ = __VERSION__ = '1.4.0'
 
 
 class DesecAPIException(ProviderException):
