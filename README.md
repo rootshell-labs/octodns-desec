@@ -46,6 +46,7 @@ DesecProvider supports:
 - CAA
 - CNAME
 - DS
+- SVCB
 - HTTPS
 - MX
 - NS
